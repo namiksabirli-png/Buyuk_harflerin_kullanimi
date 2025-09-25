@@ -1,0 +1,192 @@
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>BÜYÜKHARFLERİN KULLANIMI SET 1 - nsabirli</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap');
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+    padding: 20px;
+    color: #333;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    color: #222;
+  }
+  .italic-nsabirli {
+    font-family: 'Nanum Pen Script', cursive;
+    font-style: italic;
+  }
+  .question {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    padding: 18px;
+  }
+  .question h3 {
+    margin-top: 0;
+    font-weight: 700;
+    color: #333;
+  }
+  .option {
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease;
+  }
+  .option:hover { background-color: #efefef; }
+
+  .feedback {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .correct-feedback { color: #2e7d32; } /* DOĞRU label color */
+  .incorrect-feedback { color: #c62828; } /* YANLIŞ label color */
+
+  .correct-word {
+    color: #2e7d32; /* green for correct word, keep original casing */
+    font-weight: 700;
+  }
+  .incorrect-word {
+    color: #c62828; /* red for incorrect word, keep original casing */
+    font-weight: 700;
+  }
+
+  .explanation {
+    font-weight: 500;
+    color: #222;
+    display: block;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<h1>BÜYÜKHARFLERİN KULLANIMI SET 1 - <span class="italic-nsabirli">nsabirli</span></h1>
+
+<div id="quiz-container"></div>
+
+<script>
+  const questions = [
+    { number: 1, text: "1. HANGİSİ YANLIŞ / DOĞRU?", options: [
+      { text: 'a)  Yıllar önce okuduğum <b>“Kırmızı Ve Siyah”ı</b> yeniden okumak, farklı ayrıntıları fark etmemi sağlayacak.', correct: false, wrongWord: '“Kırmızı Ve Siyah”ı', correctWord: '“Kırmızı ve Siyah”ı' },
+      { text: 'b)  Turistler için çekici olan <b>Galata Kulesi’nin</b> manzarası, İstanbul’u seyretmek isteyenler için eşsizdir.', correct: true, wrongWord: '', correctWord: 'Galata Kulesi’nin' }
+    ]},
+    { number: 2, text: "2. HANGİSİ YANLIŞ / DOĞRU?", options: [
+      { text: 'a) Gençlerin sıkça uğradığı <b>Kadıköy’ün Moda Semti’ndeki</b> kafeler her zaman çok kalabalık oluyor.', correct: false, wrongWord: 'Kadıköy’ün Moda Semti’ndeki', correctWord: 'Kadıköy’ün Moda semtindeki' },
+      { text: 'b)  Üniversitede aldığım <b>Doğu felsefesiyle</b> ilgili ders, farklı bakış açılarını görmeme büyük katkı sağlamıştı.', correct: true, wrongWord: '', correctWord: 'Doğu felsefesiyle' }
+    ]},
+    { number: 3, text: "3. HANGİSİ YANLIŞ / DOĞRU?", options: [
+      { text: 'a) Yarın, dava öncesinde <b>avukat Taner Bey’le</b> ofisinde uzun uzun konuşmayı planlıyorum.', correct: false, wrongWord: 'avukat Taner Bey’le', correctWord: 'Avukat Taner Bey’le' },
+      { text: 'b)    Ailemizin gurur kaynağı, <b>doktor olan oğlu Yavuz Temiz</b> geçen yıl uzmanlık sınavını kazandı.', correct: true, wrongWord: '', correctWord: 'doktor olan oğlu Yavuz Temiz' }
+    ]},
+    { number: 4, text: "4. HANGİSİ YANLIŞ / DOĞRU?", options: [
+      { text: 'a) Tropikal bölgelerde yetişen <b>Hindistan cevizi</b> tatlılarda kullanıldığında ortaya enfes bir lezzet çıkar.', correct: true, wrongWord: '', correctWord: 'Hindistan cevizi' },
+      { text: 'b)    Mahallemizde açılan <b>Menekşe sokaktaki</b> park, çocukların en sevdiği oyun alanı hâline geldi.', correct: false, wrongWord: 'Menekşe sokaktaki', correctWord: 'Menekşe Sokaktaki' }
+    ]},
+    { number: 5, text: "5. HANGİSİ YANLIŞ / DOĞRU?", options: [
+      { text: 'a) İndirimden yararlanarak tam <b>500 Dolar’a</b> aldığım bilgisayarı yıllardır sorunsuz şekilde kullanıyorum.', correct: false, wrongWord: '500 Dolar’a', correctWord: '500 dolara' },
+      { text: 'b)    Milletimizin bağımsızlık simgesi olan <b>Kurtuluş Savaşı</b> kahramanlık destanlarıyla tarihimizde özel bir yer tutar.', correct: true, wrongWord: '', correctWord: 'Kurtuluş Savaşı' }
+    ]},
+    { number: 6, text: "6. HANGİSİ YANLIŞ / DOĞRU?", options: [
+      { text: 'a) Ailemle birlikte <b>Ramazan Bayramı’nda</b> büyüklerimizi ziyaret ederek onların duasını almak çok değerlidir.', correct: true, wrongWord: '', correctWord: 'Ramazan Bayramı’nda' },
+      { text: 'b)    Tatilde arkadaşlarımla birlikte <b>Ege denizinde</b> uzun süre yüzdük, sahilde bolca vakit geçirdik.', correct: false, wrongWord: 'Ege denizinde', correctWord: 'Ege Denizi’nde' }
+    ]},
+    { number: 7, text: "7. HANGİSİ YANLIŞ / DOĞRU?", options: [
+      { text: 'a) Dün akşam kitapçıdan <b>Kiralık Konak romanını</b> aldım ve sabaha kadar heyecanla okumayı sürdürdüm.', correct: true, wrongWord: '', correctWord: 'Kiralık Konak romanını' },
+      { text: 'b)  Kar yağışı nedeniyle <b>Zigana geçidi</b> çoğu zaman kapanır ve ulaşımı ciddi şekilde olumsuz etkiler.', correct: false, wrongWord: 'Zigana geçidi', correctWord: 'Zigana Geçidi' }
+    ]}
+  ];
+
+  const container = document.getElementById('quiz-container');
+
+  function createQuestionHTML(q) {
+    const div = document.createElement('div');
+    div.className = 'question';
+
+    const h3 = document.createElement('h3');
+    h3.innerHTML = q.text;
+    div.appendChild(h3);
+
+    q.options.forEach((opt, idx) => {
+      const optDiv = document.createElement('div');
+      optDiv.className = 'option';
+      optDiv.innerHTML = opt.text;
+      optDiv.dataset.correct = opt.correct;
+      optDiv.dataset.wrongWord = opt.wrongWord || '';
+      optDiv.dataset.correctWord = opt.correctWord || '';
+      optDiv.onclick = () => toggleFeedback(optDiv);
+      div.appendChild(optDiv);
+
+      const feedbackDiv = document.createElement('div');
+      feedbackDiv.className = 'feedback';
+      feedbackDiv.style.display = 'none';
+      div.appendChild(feedbackDiv);
+    });
+
+    return div;
+  }
+
+  function toggleFeedback(optionElement) {
+    const questionDiv = optionElement.parentElement;
+    const options = questionDiv.querySelectorAll('.option');
+    const feedbackDivs = questionDiv.querySelectorAll('.feedback');
+    const index = Array.from(options).indexOf(optionElement);
+    const feedbackDiv = feedbackDivs[index];
+
+    // toggle: hide if already shown
+    if (feedbackDiv.style.display === 'block') {
+      feedbackDiv.style.display = 'none';
+      return;
+    }
+
+    // hide others
+    feedbackDivs.forEach(fd => fd.style.display = 'none');
+
+    // show this feedback
+    feedbackDiv.style.display = 'block';
+
+    const wrongWord = optionElement.dataset.wrongWord;
+    const correctWord = optionElement.dataset.correctWord;
+
+    if (optionElement.dataset.correct === 'true') {
+      feedbackDiv.className = 'feedback correct-feedback';
+      // show correct word keeping original casing, green
+      feedbackDiv.innerHTML = `DOĞRU<br><span class="explanation"><span class="correct-word">${escapeHtml(correctWord)}</span> kelimesinin yazımı doğrudur.</span>`;
+    } else {
+      feedbackDiv.className = 'feedback incorrect-feedback';
+      // show wrong (red, original casing) and correct (green, original casing)
+      feedbackDiv.innerHTML = `YANLIŞ<br><span class="explanation"><span class="incorrect-word">${escapeHtml(wrongWord)}</span> kelimesinin yazımı yanlış <span class="correct-word">${escapeHtml(correctWord)}</span> şeklinde yazılmalıdır.</span>`;
+    }
+  }
+
+  // simple HTML escape to avoid issues if strings contain < or >
+  function escapeHtml(text) {
+    if (!text) return '';
+    return text.replace(/&/g, "&amp;")
+               .replace(/</g, "&lt;")
+               .replace(/>/g, "&gt;")
+               .replace(/"/g, "&quot;")
+               .replace(/'/g, "&#039;");
+  }
+
+  // render
+  questions.forEach(q => container.appendChild(createQuestionHTML(q)));
+</script>
+
+</body>
+</html>
+
